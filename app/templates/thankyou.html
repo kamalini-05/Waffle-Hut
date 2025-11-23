@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Thank You - Waffle Hut</title>
+  <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+  <style>
+    body {
+      background-image: url('lbg.png');
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .thank-container {
+      background-color: #f3e5f5;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #6B3E26; 
+    }
+
+    .thank-container h2 {
+      color: #6B3E26;
+    }
+
+    .thank-container a {
+      margin-top: 20px;
+      display: inline-block;
+      background-color:  #6B3E26; ;
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+    .thank-container p{
+      font-size: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="thank-container">
+    <h2>Thank You for Your Order!</h2>
+    <p>✅ Your order has <br> been taken!</p>
+    <a href="{% url 'home' %}">Go to Home</a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaffleHut - Login</title>
+  <style>
+    a {
+      text-decoration: none;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url("{% static 'images/lbg.png' %}");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-box {
+      background: #ffffffdd;
+      padding: 40px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 0 40px rgb(109, 67, 0);
+      text-align: center;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #6d4300;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .login-box button,
+    .btn-home {
+      width: 100%;
+      padding: 10px;
+      background-color: #6d4300b7;
+      color: #6d4300;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .btn-home:hover {
+      background-color: #6d4300b9;
+      color: #fff;
+    }
+
+    .login-box a {
+      display: block;
+      margin-top: 10px;
+      color: #6d4300;
+      text-decoration: none;
+    }
+
+    .login-box a:hover {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <form method="POST" action="{% url 'login' %}" class="login-box">
+    {% csrf_token %}
+    <h2>Login to WaffleHut</h2>
+    <input type="text" name="username" placeholder="Email or Username" required />
+    <input type="password" name="password" placeholder="Password" required />
+    <a href="{% url 'home' %}" class="btn-home">Login</a>
+    <a href="#">Forgot Password?</a>
+    <a href="#">New User? Register</a>
+  </form>
+</body>
+</html>

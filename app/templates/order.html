@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Place Your Order - Waffle Hut</title>
+  <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+  <style>
+    body {
+      background-image: url('{% static "images/hbg1.webp" %}');
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-blend-mode: color;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+
+    .order-container {
+      max-width: 500px;
+      margin: 0 auto;
+      background-color: #ffe0b298;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #bcaaa4;
+    }
+
+    input, select {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #a1887f;
+    }
+
+    button {
+      background-color: #6d4c41;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .msg {
+      margin-top: 15px;
+      font-weight: bold;
+      color: green;
+    }
+
+    .info-box {
+      margin-top: 15px;
+      background-color: #fff3e0;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px dashed #a1887f;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="order-container">
+    <h2>Order Your Waffle</h2>
+
+    <form method="POST" autocomplete="off">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Full Name" required><br>
+      <input type="email" name="email" placeholder="Your Email" required><br>
+      <input type="text" id="zip" name="zip" placeholder="ZIP Code" required oninput="updatePlace()"><br>
+
+<input type="text" id="placeName" name="place" placeholder="City will appear here" readonly><br>
+
+      <input type="text" name="address" placeholder="Delivery Address" required><br>
+
+      <select name="waffle" id="waffleSelect" required onchange="updateAmount()">
+        <option value="">-- Select Waffle Type --</option>
+        <option value="Cheese Waffle">Cheese Waffle</option>
+        <option value="Buttermilk Waffle">Buttermilk Waffle</option>
+        <option value="Strawberry Waffle">Strawberry Waffle</option>
+        <option value="Chocolate Waffle">Chocolate Waffle</option>
+        <option value="Kitkat Waffle">Kitkat Waffle</option>
+        <option value="Oreo Crush Waffle">Oreo Crush Waffle</option>
+        <option value="Sandwich Waffle">Sandwich Waffle</option>
+        <option value="Chicken Waffle">Chicken Waffle</option>
+        <option value="Bubble Waffle">Bubble Waffle</option>
+      </select>
+
+      <input type="number" name="quantity" id="quantity" placeholder="Number of Waffles" min="1" required oninput="updateAmount()"><br>
+
+      <div class="info-box" id="priceInfo">
+        <div id="unitPrice">Price: ₹0</div><br>
+        <div id="totalPrice">Total: ₹0</div>
+      </div>
+      <br>
+      <button type="submit">Place Order</button>
+    </form>
+
+    {% if message %}
+      <div class="msg">{{ message }}</div>
+    {% endif %}
+  </div>
+
+  <script>
+    const productPrices = {
+      "Cheese Waffle": 45,
+      "Buttermilk Waffle": 45,
+      "Strawberry Waffle": 50,
+      "Chocolate Waffle": 80,
+      "Kitkat Waffle": 90,
+      "Oreo Crush Waffle": 85,
+      "Sandwich Waffle": 100,
+      "Chicken Waffle": 110,
+      "Bubble Waffle": 120
+    };
+
+    const zipCityMap = {
+      "627811": "Tenkasi",
+      "626123": "Sivakasi",
+      "625001": "Madurai",
+      "627001": "Tirunelveli",
+      "627802": "Courtallam",
+      "626130": "Thiruthangal",
+      "626117": "Rajapalayam",
+      "626125": "Srivilliputhur",
+      "626125": "Virudhunagar"
+    };
+function showZipWithCity() {
+  const zipInput = document.getElementById('zip');
+  let zip = zipInput.value.replace(/\D/g, '').slice(0, 6); // Keep only 6-digit numbers
+  const place = zipCityMap[zip];
+
+  if (place) {
+    zipInput.value = `${zip} - ${place}`;
+  }
+}
+
+    
+function updatePlace() {
+  const zip = document.getElementById('zip').value.trim();
+  const place = zipCityMap[zip];
+  document.getElementById('placeName').value = place ? place : "";
+}
+
+    function updateAmount() {
+      const waffleType = document.getElementById("waffleSelect").value;
+      const quantity = parseInt(document.getElementById("quantity").value) || 0;
+      const unitPrice = productPrices[waffleType] || 0;
+      const total = unitPrice * quantity;
+
+      document.getElementById("unitPrice").textContent = "Price: ₹" + unitPrice;
+      document.getElementById("totalPrice").textContent = "Total: ₹" + total;
+    }
+  </script>
+
+</body>
+</html>
